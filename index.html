@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angelo Ian Concepcion — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-editorial-light">
+  <!-- Top Editorial Ledger Bar -->
+  <header class="top-bar">
+    <div class="container top-bar-grid">
+      <div class="ledger-cell">
+        <span class="mono-label">NAME</span>
+        <strong id="nav-name">ANGELO IAN CONCEPCION</strong>
+      </div>
+      <div class="ledger-cell hide-mobile">
+        <span class="mono-label">DISCIPLINE</span>
+        <span id="nav-role">BSIT • Game &amp; Systems</span>
+      </div>
+      <div class="ledger-cell hide-mobile">
+        <span class="mono-label">LOCAL TIME (PHT)</span>
+        <span id="live-clock" class="mono-value">--:--:--</span>
+      </div>
+      <div class="ledger-cell ledger-actions">
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          <span id="nav-availability">Open for OJT • Jan 2027</span>
+        </span>
+        <a href="admin.html" class="edit-trigger" title="Open No-Code Editor">Edit Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-meta-row">
+          <span class="mono-label" id="hero-location">TAGAYTAY CITY, CAVITE, PH</span>
+          <nav class="hero-nav">
+            <a href="#work">Selected Work</a>
+            <a href="#about">Philosophy &amp; Stack</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+
+        <h1 id="hero-headline" class="hero-display">
+          Designing intuitive systems &amp; accessible games for every generation.
+        </h1>
+
+        <div class="hero-split">
+          <div class="hero-portrait-wrap">
+            <img id="hero-photo" src="idpic.jpg" alt="Angelo Ian Concepcion" class="id-portrait">
+            <div class="portrait-caption">
+              <span class="mono-label">CANDIDATE ID // 01</span>
+              <span id="hero-subrole">Graduating BS Information Technology</span>
+            </div>
+          </div>
+
+          <div class="hero-bio-wrap">
+            <p id="hero-bio" class="hero-lead"></p>
+            <div class="hero-cta-row">
+              <a href="#work" class="btn-solid">Explore Index ↓</a>
+              <a id="hero-resume" href="Resume_Concepcion.pdf" target="_blank" class="btn-outline">Download Resume ↗</a>
+              <a id="hero-github" href="https://github.com/gelo0739" target="_blank" class="btn-outline">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section id="work" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="mono-label">01 / SELECTED ARCHIVE</span>
+            <h2 class="section-title">Featured Projects</h2>
+          </div>
+          <span class="mono-label" id="project-count">06 PROJECTS</span>
+        </div>
+
+        <!-- Dynamically Populated by app.js -->
+        <div id="projects-container" class="editorial-list"></div>
+      </div>
+    </section>
+
+    <!-- Philosophy & Toolkit Section -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="mono-label">02 / APPROACH &amp; TOOLKIT</span>
+            <h2 id="about-title" class="section-title">Game Systems, Math &amp; Universal Play</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative">
+            <p id="about-body" class="editorial-paragraph"></p>
+            <div class="principles-grid">
+              <div class="principle-item">
+                <span class="mono-label">01 / INCLUSIVE DESIGN</span>
+                <p>Clear mechanics and readable interfaces crafted so children and elders can play side by side.</p>
+              </div>
+              <div class="principle-item">
+                <span class="mono-label">02 / GAME MATHEMATICS</span>
+                <p>Structured formulas for combat damage, healing curves, probability shuffling, and resource balance.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolkit-column">
+            <div class="toolkit-group">
+              <span class="mono-label">LANGUAGES</span>
+              <div id="skills-languages" class="tag-cloud"></div>
+            </div>
+            <div class="toolkit-group">
+              <span class="mono-label">ENGINES, TOOLS &amp; DATABASES</span>
+              <div id="skills-platforms" class="tag-cloud"></div>
+            </div>
+            <div class="toolkit-group">
+              <span class="mono-label">CORE FOCUS</span>
+              <div id="skills-focus" class="tag-cloud"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-block footer-section">
+      <div class="container">
+        <span class="mono-label">03 / INQUIRIES &amp; OJT OPPORTUNITIES</span>
+        <h2 class="footer-display">Let's build something memorable.</h2>
+
+        <div class="contact-grid">
+          <div class="contact-details">
+            <p class="editorial-paragraph">Available for On-the-Job Training starting January 2027, collaborative game prototypes, and software development roles.</p>
+            <div class="contact-links-list">
+              <div>
+                <span class="mono-label">DIRECT EMAIL</span>
+                <a id="contact-email-link" href="mailto:concepcionangeloian@gmail.com" class="large-link">concepcionangeloian@gmail.com</a>
+              </div>
+              <div>
+                <span class="mono-label">REPOSITORY</span>
+                <a id="contact-github-link" href="https://github.com/gelo0739" target="_blank" class="large-link">github.com/gelo0739 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="editorial-form">
+            <div class="form-field">
+              <label for="sender-name" class="mono-label">YOUR NAME</label>
+              <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-field">
+              <label for="sender-email" class="mono-label">EMAIL ADDRESS</label>
+              <input type="email" id="sender-email" name="email" placeholder="jane@company.com" required>
+            </div>
+            <div class="form-field">
+              <label for="sender-message" class="mono-label">MESSAGE</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about your team, OJT role, or project..." required></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="btn-solid full-width">Send Message →</button>
+            <p id="form-feedback" class="form-feedback hidden"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Lightbox Modal -->
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span id="modal-meta" class="mono-label"></span>
+          <h3 id="modal-title" class="modal-heading"></h3>
+        </div>
+        <button id="modal-close" type="button" class="btn-outline">Close ✕</button>
+      </div>
+
+      <p id="modal-summary" class="modal-desc"></p>
+
+      <div id="modal-media-gallery" class="modal-gallery"></div>
+
+      <div class="modal-footer">
+        <a id="modal-github" href="#" target="_blank" class="btn-solid">View Source on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
