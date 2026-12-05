@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="dark" data-accent="accent" data-typeface="sans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Design Engineer & Frontend Developer</title>
+  <meta name="description" content="Crafted experiences, designed to be beautiful and built to last." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="site-root" class="site-wrapper">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand-link" aria-label="Home">
+          <span class="brand-dot"></span>
+          <span id="nav-brand-name">Angelo Ian</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#overview">Overview</a>
+          <a href="#projects">Projects</a>
+          <a href="#faq">FAQ</a>
+          <a href="#play">Play</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="pill-cta pill-cta-sm">
+            <span id="header-cta-text">Say hello</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="status-badge" id="status-badge" data-state="open">
+            <span class="status-pulse"></span>
+            <span id="hero-status-text">Open for new projects</span>
+          </div>
+
+          <h1 class="hero-headline" id="hero-headline">
+            Crafted experiences, designed to be beautiful and built to last.
+          </h1>
+
+          <p class="hero-subheadline" id="hero-subheadline">
+            I'm a web developer and design engineer building with modern web technologies.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#overview" class="pill-cta" id="hero-primary-cta">
+              <span id="hero-primary-cta-text">Find out more</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2.5V11.5M7 11.5L11 7.5M7 11.5L3 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <div class="hero-meta-links">
+              <span>
+                Find me at
+                <a id="hero-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+                and
+                <a id="hero-linkedin-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+              </span>
+              <a id="hero-resume-link" href="#contact" class="resume-link">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M7 2V9M7 9L4 6M7 9L10 6M2.5 11.5H11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="hero-resume-text">Download my resume (PDF)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Grid Overview Section -->
+      <section id="overview" class="section-block">
+        <div class="container">
+          <div class="bento-grid">
+            <!-- Card 1: Overview Bio -->
+            <article class="bento-card card-overview">
+              <span class="card-eyebrow" id="overview-heading">Overview</span>
+              <h2 class="card-lead" id="overview-subheadline">
+                Design Engineer experienced in taking products from concept to launch.
+              </h2>
+              <p class="card-body" id="overview-cta-prompt">
+                If you're looking to start a new web project, get in touch to discuss your requirements with me in more detail.
+              </p>
+              <div class="card-footer-action">
+                <a href="#contact" class="pill-cta pill-cta-outline" id="overview-cta-btn">Say hello</a>
+              </div>
+            </article>
+
+            <!-- Card 2: Live Local Clock -->
+            <article class="bento-card card-clock">
+              <div class="clock-top">
+                <span class="card-eyebrow">Local time</span>
+                <span class="clock-tz" id="clock-timezone-label">Asia/Manila</span>
+              </div>
+              <div class="clock-display">
+                <div class="clock-date" id="live-date">Saturday, 5 December</div>
+                <div class="clock-time" id="live-time">00:00:00</div>
+              </div>
+            </article>
+
+            <!-- Card 3: Testimonials Carousel -->
+            <article class="bento-card card-testimonials">
+              <div class="testimonial-header">
+                <span class="card-eyebrow">Endorsements</span>
+                <div class="testimonial-controls">
+                  <button type="button" class="icon-circle-btn" id="prev-testimonial" aria-label="Previous testimonial">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path d="M8.5 3L4.5 7L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-circle-btn" id="next-testimonial" aria-label="Next testimonial">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path d="M5.5 3L9.5 7L5.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <blockquote class="testimonial-quote" id="testimonial-quote">
+                "Consistently high quality work with thoughtful execution."
+              </blockquote>
+
+              <div class="testimonial-bottom">
+                <div>
+                  <div class="testimonial-author" id="testimonial-author">Collaborator</div>
+                  <div class="testimonial-role" id="testimonial-role">Studio Partner</div>
+                </div>
+                <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Testimonial slides"></div>
+              </div>
+            </article>
+
+            <!-- Card 4: Web Development + Tech Marquee -->
+            <article class="bento-card card-dev">
+              <div class="card-dev-copy">
+                <h3 class="card-title" id="webdev-title">Web development</h3>
+                <p class="card-body" id="webdev-description">
+                  I'm a freelance digital web designer and frontend developer focusing on modern web technologies.
+                </p>
+              </div>
+              <div class="marquee-stack" aria-label="Technology stack">
+                <div class="marquee-row">
+                  <div class="marquee-track" id="tech-marquee-row-1"></div>
+                </div>
+                <div class="marquee-row marquee-reverse">
+                  <div class="marquee-track" id="tech-marquee-row-2"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5: Web Design + Identity + Collaborator Ticker -->
+            <article class="bento-card card-design">
+              <div class="design-top">
+                <h3 class="card-title" id="webdesign-title">Web design</h3>
+                <p class="card-body" id="webdesign-description">
+                  Using tools such as Figma I can create bespoke pixel-perfect web design.
+                </p>
+              </div>
+
+              <div class="identity-badge-box">
+                <div class="identity-avatar" id="identity-avatar">AI</div>
+                <div>
+                  <div class="identity-name" id="identity-full-name">Angelo Ian Concepcion</div>
+                  <div class="identity-location" id="identity-location">Tagaytay City, Philippines</div>
+                </div>
+              </div>
+
+              <div class="marquee-row marquee-subtle">
+                <div class="marquee-track" id="collaborator-marquee"></div>
+              </div>
+            </article>
+
+            <!-- Card 6: Strategy -->
+            <article class="bento-card card-strategy">
+              <h3 class="card-title" id="strategy-title">Strategy</h3>
+              <p class="card-body" id="strategy-p1">
+                I build websites that are fast, accessible, and made to last. Using modern standards and AI tooling, I ensure they work smoothly across all browsers and devices.
+              </p>
+              <p class="card-body" id="strategy-p2">
+                Whether it's a marketing site, an MVP or custom web app, I design and develop with a focus on performance and usability.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section-block">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-heading">Projects</h2>
+            <p class="section-subcopy">
+              Selected digital products, web applications, and bespoke engineering builds crafted from concept to launch.
+            </p>
+          </div>
+
+          <div class="projects-wrapper">
+            <div class="projects-list" id="projects-list"></div>
+
+            <!-- Sticky / Hover Visual Preview Card (Desktop) -->
+            <aside class="project-preview-panel" id="project-preview-panel" aria-hidden="true">
+              <div class="browser-mockup" id="preview-mockup" data-theme="emerald">
+                <div class="browser-topbar">
+                  <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+                  <span class="browser-url" id="preview-url">project.preview</span>
+                </div>
+                <div class="browser-canvas" id="preview-canvas">
+                  <img id="preview-image" src="" alt="" hidden />
+                  <div class="browser-art" id="preview-art">
+                    <span class="preview-pill" id="preview-stack-pill">TypeScript • React</span>
+                    <h4 class="preview-art-title" id="preview-art-title">Project Title</h4>
+                    <p class="preview-art-desc" id="preview-art-desc">Interactive web showcase</p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="section-block">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-heading">Frequently asked questions</h2>
+          </div>
+
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Play Section (Signature Michael Pumo Experience) -->
+      <section id="play" class="section-block">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-heading">Play</h2>
+            <p class="section-subcopy">
+              Personalise your web experience using the tools below. Your preferences apply immediately across the page.
+            </p>
+          </div>
+
+          <div class="play-grid">
+            <!-- Play 1: Typeface -->
+            <article class="bento-card play-card">
+              <div class="play-icon-badge">Aa</div>
+              <h3 class="play-title">Typeface</h3>
+              <p class="play-desc" id="typeface-desc">
+                Currently viewing Neo-Grotesque typeface. Maybe switch things up?
+              </p>
+              <div class="segmented-control" role="group" aria-label="Choose typeface">
+                <button type="button" class="seg-btn active" data-typeface-btn="sans">Sans</button>
+                <button type="button" class="seg-btn" data-typeface-btn="serif">Serif</button>
+                <button type="button" class="seg-btn" data-typeface-btn="mono">Mono</button>
+              </div>
+            </article>
+
+            <!-- Play 2: Palette -->
+            <article class="bento-card play-card">
+              <div class="swatch-row" role="group" aria-label="Accent color swatches">
+                <button type="button" class="swatch-btn active" data-accent-btn="accent" title="Accent" aria-label="Accent color"></button>
+                <button type="button" class="swatch-btn" data-accent-btn="complementary" title="Complementary" aria-label="Complementary color"></button>
+                <button type="button" class="swatch-btn" data-accent-btn="secondary" title="Secondary" aria-label="Secondary color"></button>
+                <button type="button" class="swatch-btn" data-accent-btn="tertiary" title="Tertiary" aria-label="Tertiary color"></button>
+              </div>
+              <h3 class="play-title">Palette</h3>
+              <p class="play-desc" id="palette-desc">
+                Are things a little dark around here? Switch up the palette mode to suit your preference.
+              </p>
+              <button type="button" class="pill-cta pill-cta-outline pill-cta-sm" id="toggle-palette-btn">
+                Switch to Light Mode
+              </button>
+            </article>
+
+            <!-- Play 3: Vibes (Synthesized Ocean Waves) -->
+            <article class="bento-card play-card">
+              <div class="play-icon-badge">🏝️</div>
+              <h3 class="play-title">Vibes</h3>
+              <p class="play-desc">
+                Sit back, relax and listen to the sound of ocean waves crashing on the shore.
+              </p>
+              <button type="button" class="pill-cta pill-cta-outline pill-cta-sm" id="toggle-vibes-btn" aria-pressed="false">
+                <span id="vibes-btn-label">Play Ocean Vibes</span>
+              </button>
+            </article>
+
+            <!-- Play 4: Aussie Mode -->
+            <article class="bento-card play-card">
+              <div class="play-icon-badge">🙃</div>
+              <h3 class="play-title">Aussie Mode</h3>
+              <p class="play-desc">
+                Flip the reading experience 180° to accommodate our friends down under.
+              </p>
+              <button type="button" class="pill-cta pill-cta-outline pill-cta-sm" id="toggle-aussie-btn" aria-pressed="false">
+                <span id="aussie-btn-label">Flip Upside Down</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <div class="footer-card">
+          <h2 class="footer-headline" id="footer-headline">
+            It's time to build your next web project. Let's work together and deliver success.
+          </h2>
+
+          <div class="footer-email-row">
+            <a href="mailto:hello@angeloian.dev" class="footer-email" id="footer-email-link">hello@angeloian.dev</a>
+            <button type="button" class="pill-cta pill-cta-outline pill-cta-sm" id="copy-email-btn">
+              Copy email
+            </button>
+          </div>
+
+          <div class="footer-bottom">
+            <p id="footer-copyright">© 2026 Angelo Ian Concepcion.</p>
+            <p class="footer-subnote" id="footer-subnote">Crafted for GitHub Pages.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Subtle Floating Shortcut to No-Code Editor -->
+  <a href="./editor.html" class="floating-editor-pill" id="floating-editor-pill" title="Edit website content without coding">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M9.8 2.2L11.8 4.2M2 12H4L10.9 5.1C11.3 4.7 11.3 4.1 10.9 3.7L10.3 3.1C9.9 2.7 9.3 2.7 8.9 3.1L2 10V12Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Customize Site</span>
+  </a>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="./site-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

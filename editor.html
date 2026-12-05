@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Content Editor — No-Code Customizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111114;
+      --panel-alt: #18181d;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --accent: #34d399;
+      --accent-dark: #064e3b;
+      --danger: #fb7185;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Toolbar */
+    .topbar {
+      height: 64px;
+      padding: 0 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-cms {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .topbar-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-alt);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e1e;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    /* Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .form-pane {
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    /* Section Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .card-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-box h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .repeater-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .repeater-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mini-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.remove {
+      color: var(--danger);
+    }
+
+    .github-guide-box {
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .github-guide-box code {
+      font-family: "JetBrains Mono", monospace;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--accent);
+    }
+
+    /* Preview Pane */
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      background: #050507;
+    }
+
+    .preview-bar {
+      height: 42px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    iframe#live-preview-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #09090b;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #052e1e;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 960px) {
+      body { height: auto; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; }
+      .preview-pane { height: 75vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="badge-cms">No-Code Editor</span>
+      <span class="topbar-title">Portfolio Content Customizer</span>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="./index.html" class="btn">← View Live Site</a>
+      <button type="button" class="btn" id="save-local-btn">Save in Browser</button>
+      <button type="button" class="btn btn-primary" id="download-js-btn">
+        ⬇ Download site-data.js (For GitHub)
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Left Form Controls -->
+    <div class="form-pane">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theme">1. Theme & Status</button>
+        <button type="button" class="tab-btn" data-tab="tab-hero">2. Profile & Hero</button>
+        <button type="button" class="tab-btn" data-tab="tab-overview">3. Overview & Skills</button>
+        <button type="button" class="tab-btn" data-tab="tab-projects">4. Projects</button>
+        <button type="button" class="tab-btn" data-tab="tab-social">5. Quotes & FAQ</button>
+        <button type="button" class="tab-btn" data-tab="tab-publish">6. GitHub Publish</button>
+      </div>
+
+      <!-- TAB 1: Theme & Dropdown Controls -->
+      <div class="tab-panel active" id="tab-theme">
+        <div class="card-box">
+          <h3>Appearance & Dropdown Preferences</h3>
+          <div class="field-grid-2">
+            <label class="field">
+              Availability Status
+              <select id="set-availabilityState">
+                <option value="open">Open for new projects (Green)</option>
+                <option value="soon">Booking soon (Amber)</option>
+                <option value="booked">Currently booked (Red)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Status Badge Text
+              <input type="text" id="set-availabilityStatus" />
+            </label>
+
+            <label class="field">
+              Default Color Palette
+              <select id="set-defaultPalette">
+                <option value="dark">Dark Mode (Obsidian)</option>
+                <option value="light">Light Mode (Alabaster)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Default Accent Color
+              <select id="set-defaultAccent">
+                <option value="accent">Emerald Mint</option>
+                <option value="complementary">Electric Indigo</option>
+                <option value="secondary">Warm Amber</option>
+                <option value="tertiary">Crimson Rose</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Default Typeface
+              <select id="set-defaultTypeface">
+                <option value="sans">Neo-Grotesque (Sans)</option>
+                <option value="serif">Editorial Serif</option>
+                <option value="mono">Technical Monospace</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Live Clock Timezone
+              <select id="set-timezone">
+                <option value="Asia/Manila">Asia/Manila (Philippines)</option>
+                <option value="Europe/London">Europe/London (UK)</option>
+                <option value="America/New_York">America/New_York (US East)</option>
+                <option value="America/Los_Angeles">America/Los_Angeles (US West)</option>
+                <option value="Asia/Tokyo">Asia/Tokyo (Japan)</option>
+                <option value="Asia/Singapore">Asia/Singapore</option>
+                <option value="Australia/Sydney">Australia/Sydney</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Floating "Customize Site" Button
+              <select id="set-showFloatingEditorBtn">
+                <option value="yes">Visible on corner</option>
+                <option value="no">Hidden (Clean public view)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Profile & Hero -->
+      <div class="tab-panel" id="tab-hero">
+        <div class="card-box">
+          <h3>Identity & Contact Details</h3>
+          <div class="field-grid-2">
+            <label class="field">
+              Brand / Header Name
+              <input type="text" id="prof-brandName" />
+            </label>
+            <label class="field">
+              Full Legal / Display Name
+              <input type="text" id="prof-fullName" />
+            </label>
+            <label class="field">
+              Role Title (Browser Title)
+              <input type="text" id="prof-roleTitle" />
+            </label>
+            <label class="field">
+              City & Country
+              <input type="text" id="prof-location" />
+            </label>
+            <label class="field">
+              Contact Email
+              <input type="email" id="prof-email" />
+            </label>
+            <label class="field">
+              Avatar Monogram (2 letters)
+              <input type="text" id="prof-avatarText" maxlength="3" />
+            </label>
+          </div>
+
+          <label class="field">
+            Avatar Photo URL (Optional — leave blank to use monogram)
+            <input type="url" id="prof-avatarImageUrl" placeholder="https://..." />
+          </label>
+        </div>
+
+        <div class="card-box">
+          <h3>Hero Section & Links</h3>
+          <label class="field">
+            Main Hero Headline
+            <textarea id="prof-heroHeadline"></textarea>
+          </label>
+          <label class="field">
+            Hero Subheadline
+            <textarea id="prof-heroSubheadline"></textarea>
+          </label>
+          <div class="field-grid-2">
+            <label class="field">
+              Primary Button Label
+              <input type="text" id="prof-primaryCtaText" />
+            </label>
+            <label class="field">
+              Resume Link Label
+              <input type="text" id="prof-resumeText" />
+            </label>
+            <label class="field">
+              GitHub Profile URL
+              <input type="url" id="prof-githubUrl" />
+            </label>
+            <label class="field">
+              LinkedIn Profile URL
+              <input type="url" id="prof-linkedinUrl" />
+            </label>
+          </div>
+          <label class="field">
+            Resume File / Google Drive URL
+            <input type="text" id="prof-resumeUrl" placeholder="./resume.pdf or https://..." />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: Overview & Tech Stack -->
+      <div class="tab-panel" id="tab-overview">
+        <div class="card-box">
+          <h3>Overview & Strategy Cards</h3>
+          <label class="field">
+            Overview Lead Statement
+            <textarea id="ov-subheadline"></textarea>
+          </label>
+          <label class="field">
+            Overview Call-to-Action Text
+            <textarea id="ov-ctaPrompt"></textarea>
+          </label>
+          <label class="field">
+            Web Development Description
+            <textarea id="ov-webDevDescription"></textarea>
+          </label>
+          <label class="field">
+            Web Design Description
+            <textarea id="ov-webDesignDescription"></textarea>
+          </label>
+          <label class="field">
+            Collaborators / Brands Marquee (Comma-separated)
+            <input type="text" id="ov-collaborators" />
+          </label>
+          <label class="field">
+            Strategy Paragraph 1
+            <textarea id="ov-strategyParagraph1"></textarea>
+          </label>
+          <label class="field">
+            Strategy Paragraph 2
+            <textarea id="ov-strategyParagraph2"></textarea>
+          </label>
+        </div>
+
+        <div class="card-box">
+          <h3>
+            <span>Tech Stack Marquee Items</span>
+            <button type="button" class="mini-btn" id="add-tech-btn">+ Add Skill</button>
+          </h3>
+          <div id="tech-repeater"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Projects -->
+      <div class="tab-panel" id="tab-projects">
+        <div class="card-box">
+          <h3>
+            <span>Selected Projects</span>
+            <button type="button" class="mini-btn" id="add-project-btn">+ Add Project</button>
+          </h3>
+          <div id="projects-repeater"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Testimonials, FAQ & Footer -->
+      <div class="tab-panel" id="tab-social">
+        <div class="card-box">
+          <h3>
+            <span>Endorsements / Testimonials</span>
+            <button type="button" class="mini-btn" id="add-testimonial-btn">+ Add Quote</button>
+          </h3>
+          <div id="testimonials-repeater"></div>
+        </div>
+
+        <div class="card-box">
+          <h3>
+            <span>Frequently Asked Questions</span>
+            <button type="button" class="mini-btn" id="add-faq-btn">+ Add FAQ</button>
+          </h3>
+          <div id="faqs-repeater"></div>
+        </div>
+
+        <div class="card-box">
+          <h3>Footer Copy</h3>
+          <label class="field">
+            Footer Headline
+            <textarea id="foot-headline"></textarea>
+          </label>
+          <div class="field-grid-2">
+            <label class="field">
+              Copyright Line
+              <input type="text" id="foot-copyright" />
+            </label>
+            <label class="field">
+              Right Colophon Note
+              <input type="text" id="foot-subNote" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: GitHub Pages Publishing -->
+      <div class="tab-panel" id="tab-publish">
+        <div class="github-guide-box">
+          <strong>How to update your live GitHub Pages site without editing code:</strong>
+          <ol style="margin: 8px 0 0 18px; padding: 0;">
+            <li>Fill out any textboxes or dropdowns across the tabs.</li>
+            <li>Click <strong>Download site-data.js</strong> in the top bar.</li>
+            <li>Open your GitHub repository in your browser, click <strong>Add file → Upload files</strong>, and drop the downloaded <code>site-data.js</code> file to replace the old one.</li>
+            <li>Commit changes — GitHub Pages automatically updates your live portfolio in ~30 seconds!</li>
+          </ol>
+        </div>
+
+        <div class="card-box">
+          <h3>Backup & Reset</h3>
+          <div class="field-grid-2">
+            <button type="button" class="btn" id="export-json-btn">Export Backup (.json)</button>
+            <label class="btn" style="justify-content:center;">
+              Import Backup (.json)
+              <input type="file" id="import-json-input" accept=".json" hidden />
+            </label>
+          </div>
+          <button type="button" class="btn btn-danger" id="reset-defaults-btn">
+            Reset All Fields to Original Defaults
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Live Interactive Preview -->
+    <div class="preview-pane">
+      <div class="preview-bar">
+        <span>Live Interactive Preview — updates instantaneously as you type</span>
+        <span id="preview-status-indicator">Synced</span>
+      </div>
+      <iframe id="live-preview-frame" src="./index.html" title="Live portfolio preview"></iframe>
+    </div>
+  </div>
+
+  <div class="toast" id="editor-toast"></div>
+
+  <script src="./site-data.js"></script>
+  <script src="./editor.js"></script>
+</body>
+</html>
